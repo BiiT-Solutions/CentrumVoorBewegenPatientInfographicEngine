@@ -23,8 +23,8 @@ import com.biit.infographic.engine.types.InfographicDefinition;
 @Component
 public class CentrumVoorBewegenPatientInfographicEngine extends InfographicEngine implements IPatientInfographicEngine {
 
-	public static final String COMPANY_FOLDER_PATH = "LambertushofPatient" + File.separator;
-	public static final String DISPLAY_NAME = "Lambertushof Patient Patient Infographic";
+	public static final String COMPANY_FOLDER_PATH = "CentrumVoorBewegenPatient" + File.separator;
+	public static final String DISPLAY_NAME = "CentrumVoorBewegen Patient Infographic";
 
 	@Autowired
 	@Qualifier("centrumvoorbewegen")
