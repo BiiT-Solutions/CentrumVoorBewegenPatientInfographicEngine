@@ -1,0 +1,79 @@
+{
+  "type": "freeLayout",
+  "elements": [
+    {
+      "content": {
+        "type": "table",
+        "columnSizes": [560, 200, 200],
+        "headRow": ["Exercise name","Raw","Final"],
+        "groups":[
+        {
+        "questions":{
+        	"DeepSquat":"#DROOLS%DeepSquat%Score#"
+        },
+        "value":"#DROOLS%DeepSquat%Score#"
+        },{
+        "questions":{
+        	"HurdleStepLeft":"#DROOLS%HurdleStepLeft%Score#",
+        	"HurdleStepRight":"#DROOLS%HurdleStepRight%Score#"
+        },
+        "value":"#DROOLS%HurdleStep%Score#"
+        },{        
+        "questions":{
+        	"InlineLungeLeft":"#DROOLS%InlineLungeLeft%Score#",
+        	"InlineLungeRight":"#DROOLS%InlineLungeRight%Score#"
+        },
+        "value":"#DROOLS%InlineLunge%Score#"
+        },{
+        "questions":{
+        	"FistsDistanceLeft":"#DROOLS%FistsDistanceLeft%Score#",
+        	"FistsDistanceRight":"#DROOLS%FistsDistanceRight%Score#"
+        },
+        "value":"#DROOLS%ShoulderMobility%Score#"
+        },{
+        "questions":{
+        	"ImpingementClearingTestLeft":"#DROOLS%ImpingementClearingTestLeft%Score#",
+        	"ImpingementClearingTestRight":"#DROOLS%ImpingementClearingTestRight%Score#"
+        },
+        "value":"#DROOLS%ImpingementClearingTest%Score#"
+        },{
+        "questions":{
+        	"ActiveStraightLegRaiseLeft":"#DROOLS%ActiveStraightLegRaiseLeft%Score#",
+        	"ActiveStraightLegRaiseRight":"#DROOLS%ActiveStraightLegRaiseRight%Score#"
+        },
+        "value":"#DROOLS%ActiveStraightLegRaise%Score#"
+        },{
+        "questions":{
+        	"TrunkStabilityPushup":"#DROOLS%TrunkStabilityPushup%Score#"
+        	
+        },
+        "value":"#DROOLS%TrunkStabilityPushup%Score#"
+         },{
+        "questions":{
+        	"PressUpClearingTest":"#DROOLS%PressUpClearingTest%Score#"
+        	
+        },
+        "value":"#DROOLS%PressUpClearingTest%Score#"
+         },{
+        "questions":{
+        	"RotaryStabilityLeft":"#DROOLS%RotaryStabilityLeft%Score#",
+        	"RotaryStabilityRight":"#DROOLS%RotaryStabilityRight%Score#"
+        	
+        },
+        "value":"#DROOLS%RotaryStability%Score#"
+         },{
+        "questions":{
+        	"PosteriorRockingClearingTest":"#DROOLS%PosteriorRockingClearingTest%Score#"
+        	
+        },
+        "value":"#DROOLS%PosteriorRockingClearingTest%Score#"
+        }        
+        ]
+      },
+      "origin": {
+        "x": 0,
+        "y": 0
+      }
+    }
+ ]
+}

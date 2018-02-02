@@ -1,0 +1,30 @@
+{
+  "width": 960.0,
+  "height": 100.0,
+  "type": "freeLayout",
+  "elements": [
+    {
+      "content": {
+        "type": "basicshape",
+        "id": "circle",
+        "r": 20,
+        "style": "fill:#DROOLS%FMS%Color#;fill-opacity:1.0;stroke-width:0.0"
+      },
+      "origin": {
+        "x": 50,
+        "y": 50
+      }
+     },{
+      "content": {
+        "type": "text",
+        "contentText": "Bewegingsfunctie",
+        "maxLineSize": 35,
+        "style": "font-family:Helvetica;font-size:30px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#000000;fill-opacity:1.0;stroke:none"
+      },
+      "origin": {
+        "x": 75,
+        "y": 60
+      }
+    }
+   ]
+}

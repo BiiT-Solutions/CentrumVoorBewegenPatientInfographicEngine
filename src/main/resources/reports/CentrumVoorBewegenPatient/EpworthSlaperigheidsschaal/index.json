@@ -1,0 +1,25 @@
+
+[
+	{
+	"jsonFile":"Title",
+	"jsonVersion":1,
+	"examinationFormName":"EpworthSlaperigheidsschaal",
+	"examinationFormVersion":1,
+	"selectable":false,
+	"selected":true,
+	"isGroup":false
+	},{
+	"jsonFile":"ESS",
+	"selectable":true,
+	"selected":false,
+	"isGroup":true
+	},{
+	"jsonFile":"Conclusion",
+	"jsonVersion":1,
+	"examinationFormName":"EpworthSlaperigheidsschaal",
+	"examinationFormVersion":1,
+	"selectable":false,
+	"selected":true,
+	"isGroup":false
+	}
+]

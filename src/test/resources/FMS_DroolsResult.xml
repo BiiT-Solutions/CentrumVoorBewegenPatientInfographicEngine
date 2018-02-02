@@ -1,0 +1,477 @@
+<DroolsSubmittedForm label="100 FMS Scoring Form">
+    <variables>
+        <Exercises>
+            <![CDATA[Partner Stretch Prone Quadriceps Stretch,Partner Stretch Prone Hip Flexor Stretch,Partner Stretch Modified Thomas Test Stretch, Partner Stretch Latissmus Dorsi/External Rotation Stretch,Partner Stretch Trunk Rotation with Shoulder Internal/External,Partner Stretch Straight Leg Raise,Incline Push-up Progression,Bilateral Hip Flexed Rotation, Rolling,Self-Stretches Wall Sit with Dorsiflexion, Kneeling Dorsiflexion, Wall Sit with Shoulder Press,Self-Stretches Stride with Hip External Rotation, Stride with Spinal Rotation,Gastroc/Soleus Stretch, Leg Lock Bridge,Single Leg Lowering 1, Single Leg Lowering 2,Push-up Walkout,Hip Flexed Torso Rotation,Standing Rectus Stretch ]]>
+        </Exercises>
+        <ProposedExercises>
+            <![CDATA[Self-Stretches Stride with Hip External Rotation, Stride with Spinal Rotation,Gastroc/Soleus Stretch, Leg Lock Bridge,Single Leg Lowering 1, Single Leg Lowering 2,Push-up Walkout,Hip Flexed Torso Rotation, ]]>
+        </ProposedExercises>
+    </variables>
+    <children>
+        <DroolsSubmittedCategory name="ScoringSheet">
+            <variables/>
+            <children>
+                <DroolsSubmittedGroup name="DeepSquat">
+                    <variables>
+                        <Score>
+                            <![CDATA[3.0 ]]>
+                        </Score>
+                        <Goal>
+                            <![CDATA[Number ]]>
+                        </Goal>
+                        <ExercisesScore1>
+                            <![CDATA[Partner Stretch Prone Quadriceps Stretch, ]]>
+                        </ExercisesScore1>
+                        <ExercisesScore2>
+                            <![CDATA[Self-Stretches Wall Sit with Dorsiflexion, Kneeling Dorsiflexion, Wall Sit with Shoulder Press, ]]>
+                        </ExercisesScore2>
+                    </variables>
+                    <children>
+                        <DroolsSubmittedQuestion name="DeepSquat">
+                            <variables>
+                                <Score>
+                                    <![CDATA[3.0 ]]>
+                                </Score>
+                                <ShowInReport>
+                                    <![CDATA[1.0 ]]>
+                                </ShowInReport>
+                            </variables>
+                            <value>
+                                <![CDATA[3 ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                        <DroolsSubmittedQuestion name="PainDS">
+                            <variables/>
+                            <value>
+                                <![CDATA[NoPain ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                    </children>
+                </DroolsSubmittedGroup>
+                <DroolsSubmittedGroup name="HurdleStep">
+                    <variables>
+                        <Score>
+                            <![CDATA[2.0 ]]>
+                        </Score>
+                        <Goal>
+                            <![CDATA[Number ]]>
+                        </Goal>
+                        <ExercisesScore1>
+                            <![CDATA[Partner Stretch Prone Hip Flexor Stretch, ]]>
+                        </ExercisesScore1>
+                        <ExercisesScore2>
+                            <![CDATA[Self-Stretches Stride with Hip External Rotation, Stride with Spinal Rotation, ]]>
+                        </ExercisesScore2>
+                        <ProposedExercises>
+                            <![CDATA[Self-Stretches Stride with Hip External Rotation, Stride with Spinal Rotation, ]]>
+                        </ProposedExercises>
+                    </variables>
+                    <children>
+                        <DroolsSubmittedQuestion name="HurdleStepLeft">
+                            <variables>
+                                <Score>
+                                    <![CDATA[2.0 ]]>
+                                </Score>
+                                <ShowInReport>
+                                    <![CDATA[1.0 ]]>
+                                </ShowInReport>
+                            </variables>
+                            <value>
+                                <![CDATA[2 ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                        <DroolsSubmittedQuestion name="PainLeft">
+                            <variables/>
+                            <value>
+                                <![CDATA[NoPain ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                        <DroolsSubmittedQuestion name="HurdleStepRight">
+                            <variables>
+                                <Score>
+                                    <![CDATA[2.0 ]]>
+                                </Score>
+                                <ShowInReport>
+                                    <![CDATA[1.0 ]]>
+                                </ShowInReport>
+                            </variables>
+                            <value>
+                                <![CDATA[2 ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                        <DroolsSubmittedQuestion name="PainRight">
+                            <variables/>
+                            <value>
+                                <![CDATA[NoPain ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                    </children>
+                </DroolsSubmittedGroup>
+                <DroolsSubmittedGroup name="InlineLunge">
+                    <variables>
+                        <Score>
+                            <![CDATA[2.0 ]]>
+                        </Score>
+                        <Goal>
+                            <![CDATA[Number ]]>
+                        </Goal>
+                        <ExercisesScore1>
+                            <![CDATA[Partner Stretch Modified Thomas Test Stretch, Partner Stretch Latissmus Dorsi/External Rotation Stretch, ]]>
+                        </ExercisesScore1>
+                        <ExercisesScore2>
+                            <![CDATA[Gastroc/Soleus Stretch, Leg Lock Bridge, ]]>
+                        </ExercisesScore2>
+                        <ProposedExercises>
+                            <![CDATA[Gastroc/Soleus Stretch, Leg Lock Bridge, ]]>
+                        </ProposedExercises>
+                    </variables>
+                    <children>
+                        <DroolsSubmittedQuestion name="InlineLungeLeft">
+                            <variables>
+                                <Score>
+                                    <![CDATA[2.0 ]]>
+                                </Score>
+                                <ShowInReport>
+                                    <![CDATA[1.0 ]]>
+                                </ShowInReport>
+                            </variables>
+                            <value>
+                                <![CDATA[2 ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                        <DroolsSubmittedQuestion name="PainLeft">
+                            <variables/>
+                            <value>
+                                <![CDATA[NoPain ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                        <DroolsSubmittedQuestion name="InlineLungeRight">
+                            <variables>
+                                <Score>
+                                    <![CDATA[2.0 ]]>
+                                </Score>
+                                <ShowInReport>
+                                    <![CDATA[1.0 ]]>
+                                </ShowInReport>
+                            </variables>
+                            <value>
+                                <![CDATA[2 ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                        <DroolsSubmittedQuestion name="PainRight">
+                            <variables/>
+                            <value>
+                                <![CDATA[NoPain ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                    </children>
+                </DroolsSubmittedGroup>
+                <DroolsSubmittedGroup name="ShoulderMobility">
+                    <variables>
+                        <Score>
+                            <![CDATA[2.0 ]]>
+                        </Score>
+                        <Goal>
+                            <![CDATA[Number ]]>
+                        </Goal>
+                        <ExercisesScore1>
+                            <![CDATA[Partner Stretch Trunk Rotation with Shoulder Internal/External, ]]>
+                        </ExercisesScore1>
+                    </variables>
+                    <children>
+                        <DroolsSubmittedQuestion name="FistsDistanceLeft">
+                            <variables>
+                                <Score>
+                                    <![CDATA[2.0 ]]>
+                                </Score>
+                                <ShowInReport>
+                                    <![CDATA[1.0 ]]>
+                                </ShowInReport>
+                            </variables>
+                            <value>
+                                <![CDATA[2 ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                        <DroolsSubmittedQuestion name="PainLeft">
+                            <variables/>
+                            <value>
+                                <![CDATA[NoPain ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                        <DroolsSubmittedQuestion name="FistsDistanceRight">
+                            <variables>
+                                <Score>
+                                    <![CDATA[2.0 ]]>
+                                </Score>
+                                <ShowInReport>
+                                    <![CDATA[1.0 ]]>
+                                </ShowInReport>
+                            </variables>
+                            <value>
+                                <![CDATA[2 ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                        <DroolsSubmittedQuestion name="PainRight">
+                            <variables/>
+                            <value>
+                                <![CDATA[NoPain ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                    </children>
+                </DroolsSubmittedGroup>
+                <DroolsSubmittedGroup name="ImpingementClearingTest">
+                    <variables>
+                        <Score>
+                            <![CDATA[0.0 ]]>
+                        </Score>
+                    </variables>
+                    <children>
+                        <DroolsSubmittedQuestion name="ImpingementClearingTestLeft">
+                            <variables>
+                                <ShowInReport>
+                                    <![CDATA[1.0 ]]>
+                                </ShowInReport>
+                            </variables>
+                            <value>
+                                <![CDATA[fail ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                        <DroolsSubmittedQuestion name="ImpingementClearingTestRight">
+                            <variables>
+                                <ShowInReport>
+                                    <![CDATA[1.0 ]]>
+                                </ShowInReport>
+                            </variables>
+                            <value>
+                                <![CDATA[fail ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                    </children>
+                </DroolsSubmittedGroup>
+                <DroolsSubmittedGroup name="ActiveStraightLegRaise">
+                    <variables>
+                        <Score>
+                            <![CDATA[2.0 ]]>
+                        </Score>
+                        <Goal>
+                            <![CDATA[Number ]]>
+                        </Goal>
+                        <ExercisesScore1>
+                            <![CDATA[Partner Stretch Straight Leg Raise, ]]>
+                        </ExercisesScore1>
+                        <ExercisesScore2>
+                            <![CDATA[Single Leg Lowering 1, Single Leg Lowering 2, ]]>
+                        </ExercisesScore2>
+                        <ProposedExercises>
+                            <![CDATA[Single Leg Lowering 1, Single Leg Lowering 2, ]]>
+                        </ProposedExercises>
+                    </variables>
+                    <children>
+                        <DroolsSubmittedQuestion name="ActiveStraightLegRaiseLeft">
+                            <variables>
+                                <Score>
+                                    <![CDATA[2.0 ]]>
+                                </Score>
+                                <ShowInReport>
+                                    <![CDATA[1.0 ]]>
+                                </ShowInReport>
+                            </variables>
+                            <value>
+                                <![CDATA[2 ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                        <DroolsSubmittedQuestion name="PainLeft">
+                            <variables/>
+                            <value>
+                                <![CDATA[NoPain ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                        <DroolsSubmittedQuestion name="ActiveStraightLegRaiseRight">
+                            <variables>
+                                <Score>
+                                    <![CDATA[2.0 ]]>
+                                </Score>
+                                <ShowInReport>
+                                    <![CDATA[1.0 ]]>
+                                </ShowInReport>
+                            </variables>
+                            <value>
+                                <![CDATA[2 ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                        <DroolsSubmittedQuestion name="PainRight">
+                            <variables/>
+                            <value>
+                                <![CDATA[NoPain ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                    </children>
+                </DroolsSubmittedGroup>
+                <DroolsSubmittedGroup name="TrunkStabilityPushup">
+                    <variables>
+                        <Score>
+                            <![CDATA[2.0 ]]>
+                        </Score>
+                        <Goal>
+                            <![CDATA[Number ]]>
+                        </Goal>
+                        <ExercisesScore1>
+                            <![CDATA[Incline Push-up Progression, ]]>
+                        </ExercisesScore1>
+                        <ExercisesScore2>
+                            <![CDATA[Push-up Walkout, ]]>
+                        </ExercisesScore2>
+                        <ProposedExercises>
+                            <![CDATA[Push-up Walkout, ]]>
+                        </ProposedExercises>
+                    </variables>
+                    <children>
+                        <DroolsSubmittedQuestion name="TrunkStabilityPushup">
+                            <variables>
+                                <Score>
+                                    <![CDATA[2.0 ]]>
+                                </Score>
+                                <ShowInReport>
+                                    <![CDATA[1.0 ]]>
+                                </ShowInReport>
+                            </variables>
+                            <value>
+                                <![CDATA[2 ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                        <DroolsSubmittedQuestion name="PainTr">
+                            <variables/>
+                            <value>
+                                <![CDATA[NoPain ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                    </children>
+                </DroolsSubmittedGroup>
+                <DroolsSubmittedGroup name="PressUpClearingTest">
+                    <variables>
+                        <Score>
+                            <![CDATA[0.0 ]]>
+                        </Score>
+                    </variables>
+                    <children>
+                        <DroolsSubmittedQuestion name="PressUpClearingTest">
+                            <variables>
+                                <ShowInReport>
+                                    <![CDATA[1.0 ]]>
+                                </ShowInReport>
+                            </variables>
+                            <value>
+                                <![CDATA[fail ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                    </children>
+                </DroolsSubmittedGroup>
+                <DroolsSubmittedGroup name="RotaryStability">
+                    <variables>
+                        <Score>
+                            <![CDATA[2.0 ]]>
+                        </Score>
+                        <Goal>
+                            <![CDATA[Number ]]>
+                        </Goal>
+                        <ExercisesScore1>
+                            <![CDATA[Bilateral Hip Flexed Rotation, Rolling, ]]>
+                        </ExercisesScore1>
+                        <ExercisesScore2>
+                            <![CDATA[Hip Flexed Torso Rotation, ]]>
+                        </ExercisesScore2>
+                        <ProposedExercises>
+                            <![CDATA[Hip Flexed Torso Rotation, ]]>
+                        </ProposedExercises>
+                    </variables>
+                    <children>
+                        <DroolsSubmittedQuestion name="RotaryStabilityLeft">
+                            <variables>
+                                <Score>
+                                    <![CDATA[2.0 ]]>
+                                </Score>
+                                <ShowInReport>
+                                    <![CDATA[1.0 ]]>
+                                </ShowInReport>
+                            </variables>
+                            <value>
+                                <![CDATA[2 ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                        <DroolsSubmittedQuestion name="PainLeft">
+                            <variables/>
+                            <value>
+                                <![CDATA[NoPain ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                        <DroolsSubmittedQuestion name="RotaryStabilityRight">
+                            <variables>
+                                <Score>
+                                    <![CDATA[2.0 ]]>
+                                </Score>
+                            </variables>
+                            <value>
+                                <![CDATA[2 ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                        <DroolsSubmittedQuestion name="PainRight">
+                            <variables/>
+                            <value>
+                                <![CDATA[NoPain ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                    </children>
+                </DroolsSubmittedGroup>
+                <DroolsSubmittedGroup name="PosteriorRockingClearingTest">
+                    <variables>
+                        <Score>
+                            <![CDATA[0.0 ]]>
+                        </Score>
+                    </variables>
+                    <children>
+                        <DroolsSubmittedQuestion name="PosteriorRockingClearingTest">
+                            <variables>
+                                <ShowInReport>
+                                    <![CDATA[1.0 ]]>
+                                </ShowInReport>
+                            </variables>
+                            <value>
+                                <![CDATA[fail ]]>
+                            </value>
+                        </DroolsSubmittedQuestion>
+                    </children>
+                </DroolsSubmittedGroup>
+            </children>
+        </DroolsSubmittedCategory>
+        <DroolsSubmittedCategory name="Formulas">
+            <variables/>
+            <children>
+                <DroolsSubmittedQuestion name="FMS">
+                    <variables>
+                        <Goal>
+                            <![CDATA[Number ]]>
+                        </Goal>
+                        <GoalDescription>
+                            <![CDATA[A short description to explain the graphics below and what is this intended to achieve. ]]>
+                        </GoalDescription>
+                        <Translation>
+                            <![CDATA[FMS ]]>
+                        </Translation>
+                        <Description>
+                            <![CDATA[The Functional Movement Screen (FMS) is a pre-participation screening tool designed to identify compensatory movement patterns that are indicative of increased injury risk and inefficient movement that causes reduced performance. ]]>
+                        </Description>
+                        <Value>
+                            <![CDATA[15.0 ]]>
+                        </Value>
+                        <Image>
+                            <![CDATA[gauge.svg ]]>
+                        </Image>
+                    </variables>
+                    <value>
+                        <![CDATA[0 ]]>
+                    </value>
+                </DroolsSubmittedQuestion>
+            </children>
+        </DroolsSubmittedCategory>
+    </children>
+</DroolsSubmittedForm>

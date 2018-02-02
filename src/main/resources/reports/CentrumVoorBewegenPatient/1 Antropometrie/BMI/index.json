@@ -1,0 +1,27 @@
+[
+	{
+	"jsonFile":"Title",
+	"jsonVersion":1,
+	"examinationFormName":"1 Antropometrie",
+	"examinationFormVersion":4,
+	"selectable":false,
+	"selected":true,
+	"isGroup":false
+	},{
+	"jsonFile":"Score",
+	"jsonVersion":1,
+	"examinationFormName":"1 Antropometrie",
+	"examinationFormVersion":4,
+	"selectable":true,
+	"selected":false,
+	"isGroup":false
+	},{
+	"jsonFile":"Goal",
+	"jsonVersion":1,
+	"examinationFormName":"1 Antropometrie",
+	"examinationFormVersion":4,
+	"selectable":true,
+	"selected":false,
+	"isGroup":false
+	}
+	]

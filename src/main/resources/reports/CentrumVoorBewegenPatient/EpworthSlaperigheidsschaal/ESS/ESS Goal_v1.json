@@ -1,0 +1,84 @@
+    {
+  "width": 960.0,
+  "height": 300.0,
+  "type": "freeLayout",
+  "elements": [
+    {
+      "content": {
+        "type": "basicshape",
+        "id": "rect",
+        "ry": 18.0,
+        "style": "fill:#008080;fill-opacity:1.0;stroke-width:0.0"
+      },
+      "origin": {
+        "x": 20,
+        "y": 75
+      },
+      "size": {
+        "width": 790.0,
+        "height": 150.0
+      }
+    },
+    {
+      "content": {
+        "type": "text",
+        "contentText": "ESS Goal",
+        "maxLineSize": 35,
+        "style": "font-family:Helvetica;font-size:30px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1.0;stroke:none"
+      },
+      "origin": {
+        "x": 40,
+        "y": 105
+      }
+    },
+    {
+      "content": {
+        "type": "text",
+        "contentText": "#DROOLS%ESS%GoalDescription#",
+        "maxLineSize": 73,
+        "style": "font-family:Helvetica;font-size:20px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1.0;stroke:none"
+      },
+      "origin": {
+        "x": 40,
+        "y": 135
+      }
+    },
+    {
+      "content": {
+        "type": "svg",
+        "id": "circle"
+      },
+      "origin": {
+        "x": 660,
+        "y": 0
+      },
+      "size": {
+        "width": 300.0,
+        "height": 300.0
+      }
+    },
+	{ 
+        "content": {
+        "type": "bars-arrow",
+        "id": "progress",
+        "goal":"#GOAL%ESS%Value#",
+        "min":0,
+        "color":"#DROOLS%ESS%Color#",
+        "actual":"#DROOLS%ESS%Value#",
+        "unit":"#DROOLS%ESS%Unit#",
+        "colorArrow":"#000000",        
+        "colorText":"#000000",
+        "colorActual":"#8FD0D0",
+        "colorGoal":"#008080"
+      },
+      "origin": {
+        "x": 735,
+        "y": 75
+      },
+      "size": {
+        "width": 150.0,
+        "height": 150.0
+      }
+    }
+  ]
+}

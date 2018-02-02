@@ -1,0 +1,22 @@
+{
+  "type": "freeLayout",
+  "elements": [
+    {
+      "content": {
+        "type": "text-field-w-title",
+        "id": "rect",
+        "ry": 18.0,
+        "text": "#TEXT%Text%CONCLUSION#",
+        "title": "Conclusion",
+        "maxLineSize": 90
+      },
+      "origin": {
+        "x": 0,
+        "y": 0
+      },
+      "size": {
+        "width": 960.0
+      }
+    }
+  ]
+}

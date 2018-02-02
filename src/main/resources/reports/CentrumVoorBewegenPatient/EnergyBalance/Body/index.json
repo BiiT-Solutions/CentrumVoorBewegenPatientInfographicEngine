@@ -1,0 +1,27 @@
+[
+	{
+	"jsonFile":"Title",
+	"jsonVersion":1,
+	"examinationFormName":"EnergyBalance",
+	"examinationFormVersion":1,
+	"selectable":false,
+	"selected":true,
+	"isGroup":false
+	},{
+	"jsonFile":"Body Score",
+	"jsonVersion":1,
+	"examinationFormName":"EnergyBalance",
+	"examinationFormVersion":1,
+	"selectable":true,
+	"selected":false,
+	"isGroup":false
+	},{
+	"jsonFile":"Body Goal",
+	"jsonVersion":1,
+	"examinationFormName":"EnergyBalance",
+	"examinationFormVersion":1,
+	"selectable":true,
+	"selected":false,
+	"isGroup":false
+	}
+	]

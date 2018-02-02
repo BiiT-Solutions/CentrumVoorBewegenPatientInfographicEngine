@@ -1,0 +1,30 @@
+
+[
+	{
+	"jsonFile":"Title",
+	"jsonVersion":1,
+	"examinationFormName":"1 Antropometrie",
+	"examinationFormVersion":4,
+	"selectable":false,
+	"selected":true,
+	"isGroup":false
+	},{
+	"jsonFile":"BMI",
+	"selectable":true,
+	"selected":false,
+	"isGroup":true
+	},{
+	"jsonFile":"FatPercentage",
+	"selectable":true,
+	"selected":false,
+	"isGroup":true
+	},{
+	"jsonFile":"Conclusion",
+	"jsonVersion":1,
+	"examinationFormName":"1 Antropometrie",
+	"examinationFormVersion":4,
+	"selectable":false,
+	"selected":true,
+	"isGroup":false
+	}
+]
