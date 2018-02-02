@@ -45,7 +45,7 @@ public class ReportEngineTest {
 
 	@Spy
 	@InjectMocks
-	private PatientEngineDataSource datasource;
+	private A_PatientEngineDataSource datasource;
 
 	@InjectMocks
 	private CentrumVoorBewegenPatientInfographicEngine orbisSportReportEngine;

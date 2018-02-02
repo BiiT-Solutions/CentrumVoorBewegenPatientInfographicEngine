@@ -47,8 +47,8 @@ import com.google.gson.GsonBuilder;
 
 @Component
 @HotBean
-@Qualifier("lambertushof")
-public class PatientEngineDataSource implements IEngineDataSource {
+@Qualifier("centrumvoorbewegen")
+public class A_PatientEngineDataSource implements IEngineDataSource {
 
 	@Autowired
 	private IDroolsReader droolsReader;

@@ -27,7 +27,7 @@ public class CentrumVoorBewegenPatientInfographicEngine extends InfographicEngin
 	public static final String DISPLAY_NAME = "Lambertushof Patient Patient Infographic";
 
 	@Autowired
-	@Qualifier("lambertushof")
+	@Qualifier("centrumvoorbewegen")
 	private IEngineDataSource patientEngineDataSource;
 
 	@Override
