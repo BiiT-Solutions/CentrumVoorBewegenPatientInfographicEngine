@@ -19,7 +19,7 @@ import com.biit.infographic.engine.types.IParameter;
 import com.biit.infographic.engine.types.IPatientInfographicEngine;
 import com.biit.infographic.engine.types.InfographicDefinition;
 
-@HotBean
+@HotBean(priority=1)
 @Component
 public class CentrumVoorBewegenPatientInfographicEngine extends InfographicEngine implements IPatientInfographicEngine {
 

@@ -46,9 +46,9 @@ import com.biit.usmo.persistence.entity.ReportGoal;
 import com.google.gson.GsonBuilder;
 
 @Component
-@HotBean
+@HotBean(priority=2)
 @Qualifier("centrumvoorbewegen")
-public class A_PatientEngineDataSource implements IEngineDataSource {
+public class PatientEngineDataSource implements IEngineDataSource {
 
 	@Autowired
 	private IDroolsReader droolsReader;
