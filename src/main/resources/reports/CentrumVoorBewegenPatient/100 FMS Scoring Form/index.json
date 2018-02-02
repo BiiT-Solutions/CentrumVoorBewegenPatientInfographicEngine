@@ -1,5 +1,11 @@
 
-[
+[{
+	"jsonFile":"CompanyImage",
+	"jsonVersion":1,
+	"selectable":false,
+	"selected":true,
+	"isGroup":false
+	},
 	{
 	"jsonFile":"Title",
 	"jsonVersion":1,
