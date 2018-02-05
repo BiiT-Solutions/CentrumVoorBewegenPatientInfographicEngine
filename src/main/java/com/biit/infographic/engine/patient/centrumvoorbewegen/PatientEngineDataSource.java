@@ -198,7 +198,6 @@ public class PatientEngineDataSource implements IEngineDataSource {
 		String droolsAnswer = droolsReader.getResultsFromDrools(examinationResult.getFormResult(), appointment.getPatient().getPatientId());
 		if (droolsAnswer == null || droolsAnswer.length() == 0) {
 			UsmoLogger.warning(getClass().getName(), "No response for: " + examinationResult.getFormResult().toJson());
-			throw new DroolsResponseFailedException("No response from drools.");
 		} else {
 			try {
 				DocumentBuilderFactory domFactory = DocumentBuilderFactory.newInstance();
