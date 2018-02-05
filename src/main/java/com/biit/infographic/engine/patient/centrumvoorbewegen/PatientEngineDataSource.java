@@ -46,7 +46,7 @@ import com.biit.usmo.persistence.entity.ReportGoal;
 import com.google.gson.GsonBuilder;
 
 @Component
-@HotBean(priority=2)
+@HotBean(priority = 2)
 @Qualifier("centrumvoorbewegen")
 public class PatientEngineDataSource implements IEngineDataSource {
 
@@ -193,48 +193,49 @@ public class PatientEngineDataSource implements IEngineDataSource {
 		if (appointment == null || appointment.getPatient() == null) {
 			throw new ElementDoesNotExistsException("Appointment without patient found");
 		}
-		
+
 		examinationResult.getFormResult();
 		String droolsAnswer = droolsReader.getResultsFromDrools(examinationResult.getFormResult(), appointment.getPatient().getPatientId());
 		if (droolsAnswer == null || droolsAnswer.length() == 0) {
-			UsmoLogger.warning(getClass().getName(),"No response for: "+examinationResult.getFormResult().toJson());
+			UsmoLogger.warning(getClass().getName(), "No response for: " + examinationResult.getFormResult().toJson());
 			throw new DroolsResponseFailedException("No response from drools.");
-		}
-		try {
-			DocumentBuilderFactory domFactory = DocumentBuilderFactory.newInstance();
-			domFactory.setNamespaceAware(true);
-			DocumentBuilder builder = domFactory.newDocumentBuilder();
-			Document document = builder.parse(new StringStreamSource(droolsAnswer).getInputStream());
-			XPath xpath = XPathFactory.newInstance().newXPath();
-			for (TreeObject formElement : examinationResult.getFormResult().getAllChildrenInHierarchy()) {
-				for (IParameter parameter : parameters) {
-					// Search for any variable defined in the parameters
-					for (String attribute : parameter.getAttributes().keySet()) {
-						if (parameter.getName() != null && parameter.getName().equalsIgnoreCase(formElement.getName())) {
-							String path = formElement.getXPath() + "/variables/" + attribute + "/text()";
-							UsmoLogger.debug(this.getClass().getName(), "Searching variable in '" + path + "'.");
-							XPathExpression formulaExpression = xpath.compile(path);
-							String value = (String) formulaExpression.evaluate(document, XPathConstants.STRING);
+		} else {
+			try {
+				DocumentBuilderFactory domFactory = DocumentBuilderFactory.newInstance();
+				domFactory.setNamespaceAware(true);
+				DocumentBuilder builder = domFactory.newDocumentBuilder();
+				Document document = builder.parse(new StringStreamSource(droolsAnswer).getInputStream());
+				XPath xpath = XPathFactory.newInstance().newXPath();
+				for (TreeObject formElement : examinationResult.getFormResult().getAllChildrenInHierarchy()) {
+					for (IParameter parameter : parameters) {
+						// Search for any variable defined in the parameters
+						for (String attribute : parameter.getAttributes().keySet()) {
+							if (parameter.getName() != null && parameter.getName().equalsIgnoreCase(formElement.getName())) {
+								String path = formElement.getXPath() + "/variables/" + attribute + "/text()";
+								UsmoLogger.debug(this.getClass().getName(), "Searching variable in '" + path + "'.");
+								XPathExpression formulaExpression = xpath.compile(path);
+								String value = (String) formulaExpression.evaluate(document, XPathConstants.STRING);
 
-							if (value != null && value.length() > 0) {
-								UsmoLogger.debug(getClass().toString(), "Expression '" + path + "' has a value of '" + value.trim() + "'.");
-								// If the value is a number, format it to 1
-								// decimal position
-								try {
-									Double parsedValue = Double.parseDouble(value);
-									value = String.format("%.1f", parsedValue);
-								} catch (NumberFormatException e) {
-									UsmoLogger.debug(getClass().getName(), "Cannot parse '" + value + "' to Double, keep going");
+								if (value != null && value.length() > 0) {
+									UsmoLogger.debug(getClass().toString(), "Expression '" + path + "' has a value of '" + value.trim() + "'.");
+									// If the value is a number, format it to 1
+									// decimal position
+									try {
+										Double parsedValue = Double.parseDouble(value);
+										value = String.format("%.1f", parsedValue);
+									} catch (NumberFormatException e) {
+										UsmoLogger.debug(getClass().getName(), "Cannot parse '" + value + "' to Double, keep going");
+									}
+									String attributeValue = new GsonBuilder().create().toJson(value.trim());
+									parameter.getAttributes().put(attribute, attributeValue);
 								}
-								String attributeValue = new GsonBuilder().create().toJson(value.trim());
-								parameter.getAttributes().put(attribute, attributeValue);
 							}
 						}
 					}
 				}
+			} catch (ParserConfigurationException | XPathExpressionException | IOException | SAXException e) {
+				UsmoLogger.errorMessage(this.getClass(), e);
 			}
-		} catch (ParserConfigurationException | XPathExpressionException | IOException | SAXException e) {
-			UsmoLogger.errorMessage(this.getClass(), e);
 		}
 	}
 
