@@ -4,7 +4,7 @@
 	<groupId>com.biit</groupId>
 	<artifactId>centrumvoorbewegen-patient-infographic-engine</artifactId>
 	<packaging>jar</packaging>
-	<version>0.0.8-SNAPSHOT</version>
+	<version>0.0.9-SNAPSHOT</version>
 	<name>Centrum Voor Bewegen implementation for the Report Generator</name>
 
 
