@@ -1,0 +1,52 @@
+[
+	{
+	"jsonFile":"Title",
+	"jsonVersion":1,
+	"examinationFormName":"1 Antropometrie",
+	"examinationFormVersion":4,
+	"selectable":false,
+	"selected":true,
+	"isGroup":false
+	},{
+	"jsonFile":"Weight",
+	"jsonVersion":1,
+	"examinationFormName":"1 Antropometrie",
+	"examinationFormVersion":4,
+	"selectable":true,
+	"selected":false,
+	"isGroup":false
+	},{
+	"jsonFile":"4 Folds",
+	"jsonVersion":1,
+	"examinationFormName":"1 Antropometrie",
+	"examinationFormVersion":4,
+	"selectable":true,
+	"selected":false,
+	"isGroup":false
+	},{
+	"jsonFile":"Waist",
+	"jsonVersion":1,
+	"examinationFormName":"1 Antropometrie",
+	"examinationFormVersion":4,
+	"selectable":true,
+	"selected":false,
+	"isGroup":false
+	},
+	{
+	"jsonFile":"Height",
+	"jsonVersion":1,
+	"examinationFormName":"1 Antropometrie",
+	"examinationFormVersion":4,
+	"selectable":true,
+	"selected":false,
+	"isGroup":false
+	},{
+	"jsonFile":"Blood Pressure",
+	"jsonVersion":1,
+	"examinationFormName":"1 Antropometrie",
+	"examinationFormVersion":4,
+	"selectable":true,
+	"selected":false,
+	"isGroup":false
+	}
+	]

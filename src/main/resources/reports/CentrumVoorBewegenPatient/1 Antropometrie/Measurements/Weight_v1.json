@@ -1,0 +1,91 @@
+{
+    "width": 960.0,
+    "height": 300.0,
+    "type": "freeLayout",
+    "background":{
+      "backgroundColor":"#e4f5e6"
+    },
+    "elements": [
+      {
+        "content": {
+          "type": "basicshape",
+          "id": "rect",
+          "ry": 18.0,
+          "style": "fill:#008080;fill-opacity:1.0;stroke-width:0.0"
+        },
+        "origin": {
+          "x": 170,
+          "y": 75
+        },
+        "size": {
+          "width": 790.0,
+          "height": 150.0
+        }
+      },
+      {
+        "content": {
+          "type": "text",
+          "contentText": "#DROOLS%Weight%Translation#",
+          "maxLineSize": 35,
+          "style": "font-family:Helvetica;font-size:30px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1.0;stroke:none"
+        },
+        "origin": {
+          "x": 280,
+          "y": 105
+        }
+      },
+      {
+        "content": {
+          "type": "text",
+          "contentText": "#DROOLS%Weight%Description#",
+          "maxLineSize": 73,
+          "style": "font-family:Helvetica;font-size:20px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1.0;stroke:none"
+        },
+        "origin": {
+          "x": 280,
+          "y": 135
+        }
+      },
+      {
+        "content": {
+          "type": "svg",
+          "id": "circle"
+        },
+        "origin": {
+          "x": 0,
+          "y": 0
+        },
+        "size": {
+          "width": 300.0,
+          "height": 300.0
+        }
+      },
+      {
+        "content": {
+          "type": "svg",
+          "id": "weight"
+        },
+        "origin": {
+          "x": 90,
+          "y": 60
+        },
+        "size": {
+          "width": 120.0,
+          "height": 120.0
+        }
+      },
+      {
+        "content": {
+          "type": "text",
+          "contentText": "#DROOLS%Weight%Value#",
+          "text-anchor":"middle",
+          "maxLineSize": 20,
+          "style": "font-family:Helvetica;font-size:30px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#000000;fill-opacity:1.0;stroke:none"
+        },
+        "origin": {
+          "x": 150,
+          "y": 215
+        }
+      }
+    ]
+  }

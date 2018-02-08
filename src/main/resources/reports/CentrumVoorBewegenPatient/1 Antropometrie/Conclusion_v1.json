@@ -1,5 +1,8 @@
 {
   "type": "freeLayout",
+  "background":{
+    "backgroundColor":"#e4f5e6"
+  },
   "elements": [
     {
       "content": {

@@ -15,6 +15,11 @@
 	"selected":true,
 	"isGroup":false
 	},{
+	"jsonFile":"Measurements",
+	"selectable":true,
+	"selected":false,
+	"isGroup":true
+	},{
 	"jsonFile":"BMI",
 	"selectable":true,
 	"selected":false,
