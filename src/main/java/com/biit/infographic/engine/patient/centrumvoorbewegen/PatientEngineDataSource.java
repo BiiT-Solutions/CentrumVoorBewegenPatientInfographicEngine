@@ -1,12 +1,8 @@
 package com.biit.infographic.engine.patient.centrumvoorbewegen;
 
-import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -27,7 +23,6 @@ import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
 import com.biit.bean.loader.HotBean;
-import com.biit.form.entity.IQuestionWithAnswers;
 import com.biit.form.entity.TreeObject;
 import com.biit.infographic.engine.datasource.IEngineDataSource;
 import com.biit.infographic.engine.exceptions.ElementDoesNotExistsException;
@@ -47,12 +42,7 @@ import com.biit.usmo.persistence.entity.AppointmentStatus;
 import com.biit.usmo.persistence.entity.ExaminationForm;
 import com.biit.usmo.persistence.entity.ExaminationResult;
 import com.biit.usmo.persistence.entity.ReportGoal;
-import com.biit.utils.file.FileReader;
-import com.biit.webforms.persistence.entity.Form;
-import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
 
 @Component
 @HotBean(priority = 2)
@@ -133,41 +123,13 @@ public class PatientEngineDataSource implements IEngineDataSource {
 						UsmoLogger.debug(getClass().toString(),
 								String.format("Conclusion found for '" + parameter.getName() + "' is '" + examinationResult.getReportContent().getConclusion() + "'."));
 					} else if (attribute.equalsIgnoreCase(AttributeType.FORMRESULT.name())) {
-						String attributeValue = getQuestionsAnswers(examinationResult);
+						String attributeValue = ExaminationResultToInfographicsQuestionnaire.getQuestionsAnswers(examinationResult);
 						parameter.getAttributes().put(attribute, attributeValue);
 						UsmoLogger.debug(getClass().toString(),
 								String.format("Question answers found for '" + parameter.getName() + "'."));
 					}
 				}
 			}
-		}
-	}
-
-	private String getQuestionsAnswers(ExaminationResult examinationResult) {
-		//TODO - Can we generalize this?. 
-		// - We can't know beforehand which flow would be taken from an examination form.
-		List<IQuestionWithAnswers> questionsAnswers = examinationResult.getExaminationResultForm().getFormResult().getQuestionsWithAnswers();
-		Gson gson = new GsonBuilder().create();
-		JsonArray jsonArray = new JsonArray();
-		Form formWithQuestionLabels = loadForm(examinationResult.getExaminationForm());
-		for (IQuestionWithAnswers question : questionsAnswers) {
-			JsonObject json = new JsonObject();
-			json.addProperty("question", formWithQuestionLabels.getChild(question.getPathName()).getLabel());
-			examinationResult.getFormResult().getChild(question.getPathName()).getLabel();
-			json.addProperty("answer", question.getAnswers().iterator().next());
-			jsonArray.add(json);
-		}
-		return gson.toJson(jsonArray);
-	}
-	
-	private static final String JSON_PATH = "examinations";
-	public Form loadForm(ExaminationForm examinationForm) {
-		try {
-			String file = FileReader.getResource(JSON_PATH + File.separatorChar + examinationForm.getFileName() + ".json", StandardCharsets.UTF_8);
-			return Form.fromJson(file);
-		} catch (FileNotFoundException e) {
-			UsmoLogger.errorMessage(this.getClass().getName(), e);
-			return null;
 		}
 	}
 
