@@ -136,7 +136,7 @@ public class PatientEngineDataSource implements IEngineDataSource {
 						String attributeValue = getQuestionsAnswers(examinationResult);
 						parameter.getAttributes().put(attribute, attributeValue);
 						UsmoLogger.debug(getClass().toString(),
-								String.format("Conclusion found for '" + parameter.getName() + "' is '" + examinationResult.getReportContent().getConclusion() + "'."));
+								String.format("Question answers found for '" + parameter.getName() + "'."));
 					}
 				}
 			}
@@ -195,7 +195,6 @@ public class PatientEngineDataSource implements IEngineDataSource {
 	 *            requested parameters
 	 */
 	private void setGoalsDesiredValue(ExaminationResult examinationResult, InfographicDefinition infographicDefinition, Set<IParameter> parameters) {
-
 		if (examinationResult.getReportContent() != null) {
 			for (IParameter parameter : parameters) {
 				for (String attribute : parameter.getAttributes().keySet()) {
