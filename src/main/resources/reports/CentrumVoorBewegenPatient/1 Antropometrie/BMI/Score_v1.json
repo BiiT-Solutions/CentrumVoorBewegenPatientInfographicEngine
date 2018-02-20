@@ -25,7 +25,7 @@
     {
       "content": {
         "type": "text",
-        "contentText": "#DROOLS%BMI%Translation#",
+        "contentText": "#DROOLS%BloodPressure%Translation#",
         "maxLineSize": 35,
         "style": "font-family:Helvetica;font-size:30px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1.0;stroke:none"
       },
@@ -37,7 +37,7 @@
     {
       "content": {
         "type": "text",
-        "contentText": "#DROOLS%BMI%Description#",
+        "contentText": "#DROOLS%BloodPressure%Description#",
         "maxLineSize": 73,
         "style": "font-family:Helvetica;font-size:20px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1.0;stroke:none"
       },
@@ -63,29 +63,41 @@
     {
       "content": {
         "type": "svg",
-        "id": "#DROOLS%BMI%Image#",
-        "color":"#DROOLS%BMI%Color#"
+        "id": "bloodPressure"
       },
       "origin": {
-        "x": 70,
-        "y": 40
+        "x": 60,
+        "y": 70
       },
       "size": {
-        "width": 160.0,
-        "height": 160.0
+          "width": 180.0,
+          "height": 180.0
       }
+  },
+  {
+    "content": {
+      "type": "text",
+      "contentText": "#DROOLS%BloodPressureDiastolic%Value#",
+      "text-anchor":"middle",
+      "maxLineSize": 20,
+      "style": "font-family:Helvetica;font-size:30px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1.0;stroke:none"
+    },
+    "origin": {
+      "x": 105,
+      "y": 130
+    }
     },
     {
       "content": {
         "type": "text",
-        "contentText": "#DROOLS%BMI%Value#",
+        "contentText": "#DROOLS%BloodPressureSystolic%Value#",
         "text-anchor":"middle",
         "maxLineSize": 20,
-        "style": "font-family:Helvetica;font-size:30px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#000000;fill-opacity:1.0;stroke:none"
+        "style": "font-family:Helvetica;font-size:30px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1.0;stroke:none"
       },
       "origin": {
-        "x": 150,
-        "y": 215
+        "x": 190,
+        "y": 130
       }
     }
   ]

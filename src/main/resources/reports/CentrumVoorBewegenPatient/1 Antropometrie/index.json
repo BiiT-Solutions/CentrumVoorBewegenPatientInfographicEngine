@@ -1,41 +1,51 @@
-
-[{
-	"jsonFile":"CompanyImage",
-	"jsonVersion":1,
-	"selectable":false,
-	"selected":true,
-	"isGroup":false
+[
+	{
+		"jsonFile": "CompanyImage",
+		"jsonVersion": 1,
+		"selectable": false,
+		"selected": true,
+		"isGroup": false
 	},
 	{
-	"jsonFile":"Title",
-	"jsonVersion":1,
-	"examinationFormName":"1 Antropometrie",
-	"examinationFormVersion":4,
-	"selectable":false,
-	"selected":true,
-	"isGroup":false
-	},{
-	"jsonFile":"Measurements",
-	"selectable":true,
-	"selected":false,
-	"isGroup":true
-	},{
-	"jsonFile":"BMI",
-	"selectable":true,
-	"selected":false,
-	"isGroup":true
-	},{
-	"jsonFile":"FatPercentage",
-	"selectable":true,
-	"selected":false,
-	"isGroup":true
-	},{
-	"jsonFile":"Conclusion",
-	"jsonVersion":1,
-	"examinationFormName":"1 Antropometrie",
-	"examinationFormVersion":4,
-	"selectable":false,
-	"selected":true,
-	"isGroup":false
+		"jsonFile": "Title",
+		"jsonVersion": 1,
+		"examinationFormName": "1 Antropometrie",
+		"examinationFormVersion": 4,
+		"selectable": false,
+		"selected": true,
+		"isGroup": false
+	},
+	{
+		"jsonFile": "Measurements",
+		"selectable": false,
+		"selected": false,
+		"isGroup": true
+	},
+	{
+		"jsonFile": "BMI",
+		"selectable": true,
+		"selected": false,
+		"isGroup": true
+	},
+	{
+		"jsonFile": "FatPercentage",
+		"selectable": true,
+		"selected": false,
+		"isGroup": true
+	},
+	{
+		"jsonFile": "Blood Pressure",
+		"selectable": true,
+		"selected": false,
+		"isGroup": true
+	},
+	{
+		"jsonFile": "Conclusion",
+		"jsonVersion": 1,
+		"examinationFormName": "1 Antropometrie",
+		"examinationFormVersion": 4,
+		"selectable": false,
+		"selected": true,
+		"isGroup": false
 	}
 ]
