@@ -107,6 +107,7 @@ public class PatientEngineDataSource implements IEngineDataSource {
 			}
 
 		}
+		UsmoLogger.info(getClass().toString(),"Filled params: '"+filledParams+"'.");
 		return filledParams;
 	}
 

@@ -1,0 +1,70 @@
+{
+    "type": "freeLayout",
+    "width": 960,
+    "background": {
+        "backgroundColor": "#e4f5e6"
+    },
+    "elements": [
+        {
+            "content": {
+                "type": "text-field-w-title",
+                "id": "rect",
+                "ry": 18.0,
+                "text": "Tijdens fyfieke inspanning stijgt het volume van de gebruikte zuurstof. Bij de inspanningstest wordt steeds de intensiteit vergroot totdat de grenswaarde is bereikt. Dit gemeten waarde heet VO2max. Dit het maximale zuurstof volume dat het lichaam per minuut kan verbruiken",
+                "title": "Inspanningsvermogen",
+                "maxLineSize": 65,
+                "backgroundColor": "#008080",
+                "textColor": "#ffffff"
+            },
+            "origin": {
+                "x": 100,
+                "y": 190
+            },
+            "size": {
+                "width": 760.0
+            }
+        },
+        {
+            "content": {
+                "type": "svg",
+                "id": "circle"
+            },
+            "origin": {
+                "x": 0,
+                "y": 0
+            },
+            "size": {
+                "width": 300.0,
+                "height": 300.0
+            }
+        },
+        {
+            "content": {
+                "type": "svg",
+                "id": "lungs"
+            },
+            "origin": {
+                "x": 60,
+                "y": 40
+            },
+            "size": {
+                "width": 180.0,
+                "height": 180.0
+            }
+        },
+        {
+            "content": {
+                "type": "svg",
+                "id": "bloodPressure"
+            },
+            "origin": {
+                "x": 130,
+                "y": 130
+            },
+            "size": {
+                "width": 70.0,
+                "height": 70.0
+            }
+        }
+    ]
+}

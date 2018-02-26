@@ -1,87 +1,124 @@
     {
-  "width": 960.0,
-  "height": 300.0,
-  "type": "freeLayout",
-  "background":{
-    "backgroundColor":"#e4f5e6"
-  },
-  "elements": [
-    {
-      "content": {
-        "type": "basicshape",
-        "id": "rect",
-        "ry": 18.0,
-        "style": "fill:#008080;fill-opacity:1.0;stroke-width:0.0"
+      "width": 960.0,
+      "height": 400.0,
+      "type": "freeLayout",
+      "background": {
+        "backgroundColor": "#e4f5e6"
       },
-      "origin": {
-        "x": 20,
-        "y": 75
+      "elements": [
+        {"content": {
+          "type": "text",
+          "contentText": "Bloeddruk Doel",
+          "maxLineSize": 100,
+          "style": "font-family:Helvetica;font-size:40px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#000000;fill-opacity:1.0;stroke:none",
+          "verticalAlign": "middle",
+          "text-anchor":"middle"
+        },
+        "origin": {
+          "x": 480,
+          "y": 40
+        }
       },
-      "size": {
-        "width": 790.0,
-        "height": 150.0
-      }
-    },
-    {
-      "content": {
-        "type": "text",
-        "contentText": "BMI Goal",
-        "maxLineSize": 35,
-        "style": "font-family:Helvetica;font-size:30px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1.0;stroke:none"
-      },
-      "origin": {
-        "x": 40,
-        "y": 105
-      }
-    },
-    {
-      "content": {
-        "type": "text",
-        "contentText": "#DROOLS%BMI%GoalDescription#",
-        "maxLineSize": 73,
-        "style": "font-family:Helvetica;font-size:20px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1.0;stroke:none"
-      },
-      "origin": {
-        "x": 40,
-        "y": 135
-      }
-    },
-    {
-      "content": {
-        "type": "svg",
-        "id": "circle"
-      },
-      "origin": {
-        "x": 660,
-        "y": 0
-      },
-      "size": {
-        "width": 300.0,
-        "height": 300.0
-      }
-    },
-	{
-        "content": {
-        "type": "bars-arrow",
-        "id": "progress",
-        "goal":"#GOAL%BMI%VALUE#",
-        "min":0,
-        "color":"#DROOLS%BMI%Color#",
-        "actual":"#DROOLS%BMI%Value#",
-        "unit":"#DROOLS%BMI%Unit#",
-        "colorArrow":"#000000",        
-        "colorText":"#000000",
-        "colorActual":"#8FD0D0",
-        "colorGoal":"#008080"
-      },
-      "origin": {
-        "x": 735,
-        "y": 75
-      },
-      "size": {
-        "width": 150.0,
-        "height": 150.0
-      }
+        {
+          "content": {
+            "type": "svg",
+            "id": "circle"
+          },
+          "origin": {
+            "x": 100,
+            "y": 50
+          },
+          "size": {
+            "width": 300.0,
+            "height": 300.0
+          }
+        },
+        {
+          "content": {
+            "type": "bars-arrow",
+            "id": "progress",
+            "goal": "#GOAL%Systolic%VALUE#",
+            "min": 0,
+            "color": "#DROOLS%Systolic%Color#",
+            "actual": "#DROOLS%Systolic%Value#",
+            "unit": "#DROOLS%Systolic%Unit#",
+            "colorArrow": "#000000",
+            "colorText": "#000000",
+            "colorActual": "#8FD0D0",
+            "colorGoal": "#008080"
+          },
+          "origin": {
+            "x": 175,
+            "y": 125
+          },
+          "size": {
+            "width": 150.0,
+            "height": 150.0
+          }
+        },
+
+        {
+          "content": {
+            "type": "svg",
+            "id": "circle"
+          },
+          "origin": {
+            "x": 540,
+            "y": 50
+          },
+          "size": {
+            "width": 300.0,
+            "height": 300.0
+          }
+        },
+        {
+          "content": {
+            "type": "bars-arrow",
+            "id": "progress",
+            "goal": "#GOAL%Diastolic%VALUE#",
+            "min": 0,
+            "color": "#DROOLS%Diastolic%Color#",
+            "actual": "#DROOLS%Diastolic%Value#",
+            "unit": "#DROOLS%Diastolic%Unit#",
+            "colorArrow": "#000000",
+            "colorText": "#000000",
+            "colorActual": "#8FD0D0",
+            "colorGoal": "#008080"
+          },
+          "origin": {
+            "x": 615,
+            "y": 125
+          },
+          "size": {
+            "width": 150.0,
+            "height": 150.0
+          }
+        },
+        {
+         "content": {
+           "type": "text",
+           "contentText": "Bovendruk",
+           "maxLineSize": 35,
+           "style": "font-family:Helvetica;font-size:30px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#000000;fill-opacity:1.0;stroke:none",
+           "text-anchor":"middle"
+         },
+         "origin": {
+           "x": 250,
+           "y": 380
+         }
+       },
+        {
+         "content": {
+           "type": "text",
+           "contentText": "Onderdruk",
+           "maxLineSize": 35,
+           "style": "font-family:Helvetica;font-size:30px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#000000;fill-opacity:1.0;stroke:none",
+           "text-anchor":"middle"
+         },
+         "origin": {
+           "x": 690,
+           "y": 380
+         }
+       }
+      ]
     }
-  ]
-}

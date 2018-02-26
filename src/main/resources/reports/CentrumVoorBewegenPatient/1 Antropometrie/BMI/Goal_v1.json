@@ -37,7 +37,7 @@
     {
       "content": {
         "type": "text",
-        "contentText": "#DROOLS%BloodPressure%GoalDescription#",
+        "contentText": "#DROOLS%BMI%GoalDescription#",
         "maxLineSize": 73,
         "style": "font-family:Helvetica;font-size:20px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1.0;stroke:none"
       },
@@ -64,11 +64,11 @@
         "content": {
         "type": "bars-arrow",
         "id": "progress",
-        "goal":"#GOAL%BloodPressure%VALUE#",
+        "goal":"#GOAL%BMI%VALUE#",
         "min":0,
-        "color":"#DROOLS%BloodPressure%Color#",
-        "actual":"#DROOLS%BloodPressure%Value#",
-        "unit":"#DROOLS%BloodPressure%Unit#",
+        "color":"#DROOLS%BMI%Color#",
+        "actual":"#DROOLS%BMI%Value#",
+        "unit":"#DROOLS%BMI%Unit#",
         "colorArrow":"#000000",        
         "colorText":"#000000",
         "colorActual":"#8FD0D0",

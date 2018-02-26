@@ -1,26 +1,45 @@
-
-[{
-	"jsonFile":"CompanyImage",
-	"jsonVersion":1,
-	"selectable":false,
-	"selected":true,
-	"isGroup":false
+[
+	{
+		"jsonFile": "CompanyImage",
+		"jsonVersion": 1,
+		"selectable": false,
+		"selected": true,
+		"isGroup": false
 	},
 	{
-	"jsonFile":"Title",
-	"jsonVersion":1,
-	"examinationFormName":"8 Inspanningstest (met ademgasanalyse)",
-	"examinationFormVersion":5,
-	"selectable":false,
-	"selected":true,
-	"isGroup":false
-	},{
-	"jsonFile":"Conclusion",
-	"jsonVersion":1,
-	"examinationFormName":"8 Inspanningstest (met ademgasanalyse)",
-	"examinationFormVersion":5,
-	"selectable":false,
-	"selected":true,
-	"isGroup":false
+		"jsonFile": "Title",
+		"jsonVersion": 1,
+		"examinationFormName": "8 Inspanningstest (met ademgasanalyse)",
+		"examinationFormVersion": 5,
+		"selectable": false,
+		"selected": true,
+		"isGroup": false
+	},
+	{
+		"jsonFile": "GeneralText",
+		"jsonVersion": 1,
+		"examinationFormName": "8 Inspanningstest (met ademgasanalyse)",
+		"examinationFormVersion": 5,
+		"selectable": false,
+		"selected": true,
+		"isGroup": false
+	},
+	{
+		"jsonFile": "InspanningsScore",
+		"jsonVersion": 1,
+		"examinationFormName": "8 Inspanningstest (met ademgasanalyse)",
+		"examinationFormVersion": 5,
+		"selectable": false,
+		"selected": true,
+		"isGroup": false
+	},
+	{
+		"jsonFile": "Conclusion",
+		"jsonVersion": 1,
+		"examinationFormName": "8 Inspanningstest (met ademgasanalyse)",
+		"examinationFormVersion": 5,
+		"selectable": false,
+		"selected": true,
+		"isGroup": false
 	}
 ]

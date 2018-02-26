@@ -1,0 +1,27 @@
+        {
+            "type": "freeLayout",
+            "background": {
+                "backgroundColor": "#e4f5e6"
+            },
+            "elements": [
+                {
+                    "content": {
+                        "type": "text-field-w-title",
+                        "id": "rect",
+                        "ry": 18.0,
+                        "text": "#DROOLS%Systolic%GoalDescription#",
+                        "title": "",
+                        "maxLineSize": 90,
+                        "backgroundColor": "#008080",
+                        "textColor":"#ffffff"
+                    },
+                    "origin": {
+                        "x": 0,
+                        "y": 0
+                    },
+                    "size": {
+                        "width": 960.0
+                    }
+                }
+            ]
+        }
