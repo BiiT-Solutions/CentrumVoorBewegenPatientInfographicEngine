@@ -70,4 +70,9 @@ public class ExaminationFormDao implements com.biit.usmo.persistence.dao.IExamin
 		examinationForm.setVersion(EXAMINATIONFORM_VERSION);
 		return examinationForm;
 	}
+
+	@Override
+	public ExaminationForm getByComparatorId(String arg0) {
+		return null;
+	}
 }
