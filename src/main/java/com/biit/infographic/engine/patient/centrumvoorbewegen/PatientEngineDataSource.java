@@ -29,7 +29,6 @@ import com.biit.infographic.engine.exceptions.ElementDoesNotExistsException;
 import com.biit.infographic.engine.exceptions.InvalidParameterException;
 import com.biit.infographic.engine.patient.centrumvoorbewegen.definitions.AttributeType;
 import com.biit.infographic.engine.patient.centrumvoorbewegen.definitions.ParameterType;
-import com.biit.infographic.engine.patient.centrumvoorbewegen.exceptions.DroolsResponseFailedException;
 import com.biit.infographic.engine.patient.centrumvoorbewegen.exceptions.InvalidAppointmentException;
 import com.biit.infographic.engine.types.IInfographicEngineContext;
 import com.biit.infographic.engine.types.IParameter;
@@ -108,7 +107,6 @@ public class PatientEngineDataSource implements IEngineDataSource {
 			}
 
 		}
-		UsmoLogger.debug(getClass().toString(), String.format("Processed parameters: %s", filledParams.toString()));
 		return filledParams;
 	}
 
@@ -124,6 +122,11 @@ public class PatientEngineDataSource implements IEngineDataSource {
 						parameter.getAttributes().put(attribute, attributeValue);
 						UsmoLogger.debug(getClass().toString(),
 								String.format("Conclusion found for '" + parameter.getName() + "' is '" + examinationResult.getReportContent().getConclusion() + "'."));
+					} else if (attribute.equalsIgnoreCase(AttributeType.FORMRESULT.name())) {
+						String attributeValue = ExaminationResultToInfographicsQuestionnaire.getQuestionsAnswers(examinationResult);
+						parameter.getAttributes().put(attribute, attributeValue);
+						UsmoLogger.debug(getClass().toString(),
+								String.format("Question answers found for '" + parameter.getName() + "'."));
 					}
 				}
 			}
@@ -141,7 +144,7 @@ public class PatientEngineDataSource implements IEngineDataSource {
 		// Set user UI selections for desired values from database.
 		setGoalsDesiredValue(examinationResult, infographicDefinition, parameters);
 	}
-
+	
 	/**
 	 * Desired value of a goal is defined by a doctor using the UI. Obtain them
 	 * from database.
@@ -154,14 +157,14 @@ public class PatientEngineDataSource implements IEngineDataSource {
 	 *            requested parameters
 	 */
 	private void setGoalsDesiredValue(ExaminationResult examinationResult, InfographicDefinition infographicDefinition, Set<IParameter> parameters) {
-
 		if (examinationResult.getReportContent() != null) {
 			for (IParameter parameter : parameters) {
 				for (String attribute : parameter.getAttributes().keySet()) {
 					for (ReportGoal examinationGoal : examinationResult.getReportContent().getGoals()) {
 						if (parameter.getName().toLowerCase().equalsIgnoreCase(examinationGoal.getName().toLowerCase())
 								&& examinationResult.getExaminationForm().getFileName().equalsIgnoreCase(examinationGoal.getFormName())) {
-							String attributeValue = new GsonBuilder().create().toJson(examinationGoal.getDesiredValue());
+							String value = String.format("%.1f", Double.parseDouble(examinationGoal.getDesiredValue()));
+							String attributeValue = new GsonBuilder().create().toJson(value);
 							parameter.getAttributes().put(attribute, attributeValue);
 							UsmoLogger.debug(getClass().toString(),
 									String.format("Desired value of goal '" + parameter.getName() + "' is '" + examinationGoal.getDesiredValue() + "'."));

@@ -1,0 +1,38 @@
+{
+    "width":"960",
+    "type": "freeLayout",
+    "elements": [
+    {"content": {
+        "type": "text",
+        "contentText": "Par-q results",
+        "maxLineSize": 100,
+        "verticalAlign": "middle",
+        "style": "text-align:center;font-family:Sans;font-size:30px;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#93173c;fill-opacity:1.0;stroke:none"
+      },
+      "origin": {
+        "x": 20,
+        "y": 40
+      }
+    },
+      {
+        "content": {
+          "type": "questionnaire",
+          "id": "questions",
+          "questionsAnswers": "#TEXT%Text%FormResult#",
+          "maxLineSize": 90,
+          "questionFontSize":20,
+          "answerFontSize":22,
+          "padding":20,
+          "questionColor":"#93173c",
+          "answerColor":"#006d52"
+        },
+        "origin": {
+          "x": 20,
+          "y": 70
+        },
+        "size": {
+          "width": 960.0
+        }
+      }
+    ]
+  }

@@ -39,6 +39,22 @@
 	"selectable":true,
 	"selected":false,
 	"isGroup":true
+	},{
+	"jsonFile":"8 Inspanningstest (met ademgasanalyse)",
+	"selectable":true,
+	"selected":false,
+	"isGroup":true
+	},{
+	"jsonFile":"5 Longfunctie onderzoek",
+	"selectable":true,
+	"selected":false,
+	"isGroup":true
+	},
+	{
+	"jsonFile":"Par-q",
+	"selectable":true,
+	"selected":false,
+	"isGroup":true
 	},
 	
 	
