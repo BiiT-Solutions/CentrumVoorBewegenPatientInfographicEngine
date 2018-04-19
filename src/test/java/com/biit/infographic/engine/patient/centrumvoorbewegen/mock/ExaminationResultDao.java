@@ -14,6 +14,7 @@ import com.biit.usmo.persistence.entity.Appointment;
 import com.biit.usmo.persistence.entity.ExaminationForm;
 import com.biit.usmo.persistence.entity.ExaminationResult;
 import com.biit.usmo.persistence.entity.ExaminationResultForm;
+import com.biit.usmo.persistence.entity.Patient;
 import com.biit.usmo.persistence.entity.ReportContent;
 import com.biit.usmo.persistence.entity.ReportGoal;
 import com.biit.usmo.persistence.entity.exceptions.TruncatedConclusion;
@@ -100,6 +101,12 @@ public class ExaminationResultDao implements com.biit.usmo.persistence.dao.IExam
 
 	@Override
 	public ExaminationResult getByComparatorId(String arg0) {
+		return null;
+	}
+
+	@Override
+	public List<ExaminationResult> getAll(Patient patient) {
+		// TODO Auto-generated method stub
 		return null;
 	}
 }
