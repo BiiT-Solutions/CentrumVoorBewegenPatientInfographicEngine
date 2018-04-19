@@ -97,4 +97,9 @@ public class ExaminationResultDao implements com.biit.usmo.persistence.dao.IExam
 		}
 		return examinationResult;
 	}
+
+	@Override
+	public ExaminationResult getByComparatorId(String arg0) {
+		return null;
+	}
 }

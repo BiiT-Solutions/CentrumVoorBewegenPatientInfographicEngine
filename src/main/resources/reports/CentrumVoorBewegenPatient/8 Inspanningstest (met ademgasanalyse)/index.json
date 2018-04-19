@@ -16,23 +16,11 @@
 		"isGroup": false
 	},
 	{
-		"jsonFile": "GeneralText",
-		"jsonVersion": 1,
-		"examinationFormName": "8 Inspanningstest (met ademgasanalyse)",
-		"examinationFormVersion": 5,
-		"selectable": false,
-		"selected": true,
-		"isGroup": false
-	},
-	{
-		"jsonFile": "InspanningsScore",
-		"jsonVersion": 1,
-		"examinationFormName": "8 Inspanningstest (met ademgasanalyse)",
-		"examinationFormVersion": 5,
-		"selectable": false,
-		"selected": true,
-		"isGroup": false
-	},
+		"jsonFile": "V2OMax",
+		"selectable": true,
+		"selected": false,
+		"isGroup": true
+	},	
 	{
 		"jsonFile": "Conclusion",
 		"jsonVersion": 1,

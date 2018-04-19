@@ -1,17 +1,21 @@
 {
   "width": 960.0,
-  "height": 100.0,
+  "height": 200.0,
   "type": "freeLayout",
+  "background":{
+    "backgroundColor":"#e4f5e6"
+  },
   "elements": [
       {"content": {
         "type": "text",
-        "contentText": "Inspanningsvermogen",
+        "contentText": "Inspanningsonderzoek",
         "maxLineSize": 100,
+        "style": "text-align:center;font-family:Helvetica;font-size:70px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#006060;fill-opacity:1.0;stroke:none",
         "verticalAlign": "middle",
-        "style": "text-align:center;font-family:Sans;font-size:60px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;letter-spacing:0px;word-spacing:0px;line-height:125%;writing-mode:lr-tb;fill:#000000;fill-opacity:1.0;stroke:none"
+        "text-anchor":"middle"
       },
       "origin": {
-        "x": 70,
+        "x": 480,
         "y": 80
       }
     }
