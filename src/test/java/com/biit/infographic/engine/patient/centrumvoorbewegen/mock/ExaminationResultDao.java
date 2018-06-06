@@ -109,4 +109,9 @@ public class ExaminationResultDao implements com.biit.usmo.persistence.dao.IExam
 		// TODO Auto-generated method stub
 		return null;
 	}
+
+	@Override
+	public int makeTransientBy(Appointment appointment) {
+		return 0;
+	}
 }
