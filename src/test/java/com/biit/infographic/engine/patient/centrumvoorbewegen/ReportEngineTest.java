@@ -154,7 +154,7 @@ public class ReportEngineTest {
 
 		Assert.assertTrue(values.size() == 1);
 		Assert.assertEquals(values.keySet().iterator().next(), infographicDefinition);
-		Assert.assertEquals(getParameter(ParameterName.FMS_GOAL, values.get(infographicDefinition)).getAttributes().get("Score"), new GsonBuilder().create().toJson("5.0"));
+		Assert.assertEquals(getParameter(ParameterName.FMS_GOAL, values.get(infographicDefinition)).getAttributes().get("Score").replaceAll(",", "."), new GsonBuilder().create().toJson("5.0"));
 	}
 
 	@Test(dependsOnMethods = "checkMockClasses")
