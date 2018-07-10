@@ -9,7 +9,7 @@
 	{
 		"jsonFile": "Title",
 		"jsonVersion": 1,
-		"examinationFormName": "1 Antropometrie",
+		"examinationFormName": "Antropometrie",
 		"examinationFormVersion": 4,
 		"selectable": false,
 		"selected": true,
@@ -42,7 +42,7 @@
 	{
 		"jsonFile": "Conclusion",
 		"jsonVersion": 1,
-		"examinationFormName": "1 Antropometrie",
+		"examinationFormName": "Antropometrie",
 		"examinationFormVersion": 4,
 		"selectable": false,
 		"selected": true,

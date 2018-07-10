@@ -9,7 +9,7 @@
 	{
 	"jsonFile":"Title",
 	"jsonVersion":1,
-	"examinationFormName":"5 Longfunctie onderzoek",
+	"examinationFormName":"Longfunctie onderzoek",
 	"examinationFormVersion":4,
 	"selectable":false,
 	"selected":true,
@@ -17,7 +17,7 @@
 	},{
 	"jsonFile":"Conclusion",
 	"jsonVersion":1,
-	"examinationFormName":"5 Longfunctie onderzoek",
+	"examinationFormName":"Longfunctie onderzoek",
 	"examinationFormVersion":4,
 	"selectable":false,
 	"selected":true,

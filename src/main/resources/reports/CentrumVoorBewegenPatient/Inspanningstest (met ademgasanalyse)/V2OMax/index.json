@@ -2,7 +2,7 @@
 	{
 		"jsonFile": "GeneralText",
 		"jsonVersion": 1,
-		"examinationFormName": "8 Inspanningstest (met ademgasanalyse)",
+		"examinationFormName": "Inspanningstest (met ademgasanalyse)",
 		"examinationFormVersion": 5,
 		"selectable": false,
 		"selected": true,
@@ -11,7 +11,7 @@
 	{
 		"jsonFile": "InspanningsScore",
 		"jsonVersion": 1,
-		"examinationFormName": "8 Inspanningstest (met ademgasanalyse)",
+		"examinationFormName": "Inspanningstest (met ademgasanalyse)",
 		"examinationFormVersion": 5,
 		"selectable": true,
 		"selected": false,

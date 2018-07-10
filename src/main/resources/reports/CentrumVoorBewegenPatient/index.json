@@ -14,7 +14,7 @@
 	},{
 	"jsonFile":"Bewegingsfunctie_Overview",
 	"jsonVersion":1,
-	"examinationFormName":"100 FMS Scoring Form",
+	"examinationFormName":"FMS Scoring Form",
 	"examinationFormVersion":1,
 	"selectable":false,
 	"selected":true	,
@@ -25,7 +25,7 @@
 	"selected":false,
 	"isGroup":true
 	},{
-	"jsonFile":"100 FMS Scoring Form",
+	"jsonFile":"FMS Scoring Form",
 	"selectable":true,
 	"selected":false,
 	"isGroup":true
@@ -35,17 +35,17 @@
 	"selected":false,
 	"isGroup":true
 	},{
-	"jsonFile":"1 Antropometrie",
+	"jsonFile":"Antropometrie",
 	"selectable":true,
 	"selected":false,
 	"isGroup":true
 	},{
-	"jsonFile":"8 Inspanningstest (met ademgasanalyse)",
+	"jsonFile":"Inspanningstest (met ademgasanalyse)",
 	"selectable":true,
 	"selected":false,
 	"isGroup":true
 	},{
-	"jsonFile":"5 Longfunctie onderzoek",
+	"jsonFile":"Longfunctie onderzoek",
 	"selectable":true,
 	"selected":false,
 	"isGroup":true
