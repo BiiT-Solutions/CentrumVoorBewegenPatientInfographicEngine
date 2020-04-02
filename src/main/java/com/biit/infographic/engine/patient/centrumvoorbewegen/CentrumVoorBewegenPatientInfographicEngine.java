@@ -14,6 +14,7 @@ import com.biit.infographic.engine.InfographicEngine;
 import com.biit.infographic.engine.datasource.IEngineDataSource;
 import com.biit.infographic.engine.exceptions.ElementDoesNotExistsException;
 import com.biit.infographic.engine.exceptions.InvalidParameterException;
+import com.biit.infographic.engine.exceptions.ReportNotReady;
 import com.biit.infographic.engine.types.IInfographicEngineContext;
 import com.biit.infographic.engine.types.IParameter;
 import com.biit.infographic.engine.types.IPatientInfographicEngine;
@@ -32,7 +33,7 @@ public class CentrumVoorBewegenPatientInfographicEngine extends InfographicEngin
 
 	@Override
 	public Map<InfographicDefinition, Set<IParameter>> getValues(Map<InfographicDefinition, Set<IParameter>> parameters, IInfographicEngineContext context)
-			throws InvalidParameterException, ElementDoesNotExistsException {
+			throws InvalidParameterException, ElementDoesNotExistsException, ReportNotReady {
 		return patientEngineDataSource.getValues(parameters, context);
 	}
 
