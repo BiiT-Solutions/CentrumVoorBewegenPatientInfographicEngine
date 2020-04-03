@@ -42,7 +42,7 @@
 		<!-- BiiT Dependencies -->
 		<infographic-engine.version>[0.0,0.1)</infographic-engine.version>
 		<usmo.version>[2, 3)</usmo.version>
-		<bean-hot-deployer-annotations.version>[0.0,0.1)</bean-hot-deployer-annotations.version>
+		<bean-hot-deployer-annotations.version>[1,1.1)</bean-hot-deployer-annotations.version>
 	</properties>
 
 	<dependencies>
