@@ -4,7 +4,7 @@
 	<groupId>com.biit</groupId>
 	<artifactId>centrumvoorbewegen-patient-infographic-engine</artifactId>
 	<packaging>jar</packaging>
-	<version>0.0.45-SNAPSHOT</version>
+	<version>0.0.45</version>
 	<name>Centrum Voor Bewegen implementation for the Report Generator</name>
 
 
@@ -24,7 +24,7 @@
 	<scm>
 		<connection>scm:git:git.biit-solutions.CentrumVoorBewegenPatientInfographicEngine.git</connection>
 		<developerConnection>scm:git:git.biit-solutions.com:CentrumVoorBewegenPatientInfographicEngine.git</developerConnection>
-		<tag>form-structure</tag>
+		<tag>centrumvoorbewegen-patient-infographic-engine-0.0.45</tag>
 	</scm>
 
 	<properties>
