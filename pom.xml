@@ -23,7 +23,7 @@
 
 	<scm>
 		<connection>scm:git:git.biit-solutions.CentrumVoorBewegenPatientInfographicEngine.git</connection>
-		<developerConnection>scm:git:git.biit-solutions.com:CentrumVoorBewegenPatientInfographicEngine.git</developerConnection>
+		<connection>scm:git:git.biit-solutions.com:BiiT/CentrumVoorBewegenPatientInfographicEngine.git</developerConnection>
 		<tag>form-structure</tag>
 	</scm>
 
