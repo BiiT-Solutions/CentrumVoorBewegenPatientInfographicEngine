@@ -15,6 +15,8 @@ import javax.xml.xpath.XPathExpression;
 import javax.xml.xpath.XPathExpressionException;
 import javax.xml.xpath.XPathFactory;
 
+import com.biit.usmo.persistence.dao.ExaminationFormRepository;
+import com.biit.usmo.persistence.dao.ExaminationResultRepository;
 import org.activiti.engine.impl.util.io.StringStreamSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -35,8 +37,6 @@ import com.biit.infographic.engine.types.IParameter;
 import com.biit.infographic.engine.types.InfographicDefinition;
 import com.biit.usmo.core.drools.IDroolsReader;
 import com.biit.usmo.logger.UsmoLogger;
-import com.biit.usmo.persistence.dao.IExaminationFormDao;
-import com.biit.usmo.persistence.dao.IExaminationResultDao;
 import com.biit.usmo.persistence.entity.Appointment;
 import com.biit.usmo.persistence.entity.AppointmentStatus;
 import com.biit.usmo.persistence.entity.ExaminationForm;
@@ -53,10 +53,10 @@ public class PatientEngineDataSource implements IEngineDataSource {
 	private IDroolsReader droolsReader;
 
 	@Autowired
-	private IExaminationResultDao examinationResultDao;
+	private ExaminationResultRepository examinationResultDao;
 
 	@Autowired
-	private IExaminationFormDao examinationFormDao;
+	private ExaminationFormRepository examinationFormDao;
 
 	@Override
 	public Map<InfographicDefinition, Set<IParameter>> getValues(Map<InfographicDefinition, Set<IParameter>> parameters, IInfographicEngineContext context)
@@ -73,10 +73,10 @@ public class PatientEngineDataSource implements IEngineDataSource {
 		Map<InfographicDefinition, Set<IParameter>> filledParams = new HashMap<InfographicDefinition, Set<IParameter>>();
 		for (InfographicDefinition infographicDefinition : parameters.keySet()) {
 			if (infographicDefinition.getExaminationFormName() != null) {
-				ExaminationForm examinationForm = examinationFormDao.get(appointment.getOrganizationId(), infographicDefinition.getExaminationFormName(),
+				ExaminationForm examinationForm = examinationFormDao.findByOrganizationIdAndFileNameAndVersion(appointment.getOrganizationId(), infographicDefinition.getExaminationFormName(),
 						infographicDefinition.getExaminationFormVersion());
 				if (examinationForm != null) {
-					ExaminationResult examinationResult = examinationResultDao.getExaminationResult(appointment, examinationForm);
+					ExaminationResult examinationResult = examinationResultDao.findByAppointmentAndExaminationForm(appointment, examinationForm);
 					if (examinationResult != null) {
 
 						filledParams.put(infographicDefinition, parameters.get(infographicDefinition));
