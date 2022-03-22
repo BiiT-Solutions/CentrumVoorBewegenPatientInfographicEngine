@@ -49,7 +49,7 @@ public class ReportEngineTest {
 	private PatientEngineDataSource datasource;
 
 	@InjectMocks
-	private CentrumVoorBewegenPatientInfographicEngine orbisSportReportEngine;
+	private CentrumVoorBewegenPatientInfographicEngine centrumVoorBewegenPatientInfographicEngine;
 
 	@BeforeMethod
 	public void init() {
@@ -116,14 +116,14 @@ public class ReportEngineTest {
 		Assert.assertNotNull(droolsReader);
 		Assert.assertNotNull(examinationResultDao);
 		Assert.assertNotNull(examinationFormDao);
-		Assert.assertNotNull(orbisSportReportEngine);
+		Assert.assertNotNull(centrumVoorBewegenPatientInfographicEngine);
 	}
 
 	@Test(dependsOnMethods = "checkMockClasses", expectedExceptions = { InvalidAppointmentException.class })
 	public void onlyStartedAppointmentsAllowed() throws InvalidParameterException, ElementDoesNotExistsException, ReportNotReady {
 		Map<InfographicDefinition, Set<IParameter>> parameters = createParameters();
 		Appointment appointment = new Appointment();
-		orbisSportReportEngine.getValues(parameters, appointment);
+		centrumVoorBewegenPatientInfographicEngine.getValues(parameters, appointment);
 	}
 
 	@Test(dependsOnMethods = "checkMockClasses")
@@ -134,7 +134,7 @@ public class ReportEngineTest {
 		appointment.setStatus(AppointmentStatus.STARTED);
 		appointment.setPatient(new Patient());
 
-		Map<InfographicDefinition, Set<IParameter>> values = orbisSportReportEngine.getValues(parameters, appointment);
+		Map<InfographicDefinition, Set<IParameter>> values = centrumVoorBewegenPatientInfographicEngine.getValues(parameters, appointment);
 
 		Assert.assertTrue(values.size() == 1);
 		Assert.assertEquals(values.keySet().iterator().next(), infographicDefinition);
@@ -151,7 +151,7 @@ public class ReportEngineTest {
 		appointment.setStatus(AppointmentStatus.STARTED);
 		appointment.setPatient(new Patient());
 
-		Map<InfographicDefinition, Set<IParameter>> values = orbisSportReportEngine.getValues(parameters, appointment);
+		Map<InfographicDefinition, Set<IParameter>> values = centrumVoorBewegenPatientInfographicEngine.getValues(parameters, appointment);
 
 		Assert.assertTrue(values.size() == 1);
 		Assert.assertEquals(values.keySet().iterator().next(), infographicDefinition);
@@ -167,7 +167,7 @@ public class ReportEngineTest {
 		appointment.setStatus(AppointmentStatus.STARTED);
 		appointment.setPatient(new Patient());
 
-		Map<InfographicDefinition, Set<IParameter>> values = orbisSportReportEngine.getValues(parameters, appointment);
+		Map<InfographicDefinition, Set<IParameter>> values = centrumVoorBewegenPatientInfographicEngine.getValues(parameters, appointment);
 		Assert.assertTrue(values.size() == 1);
 		Assert.assertEquals(values.keySet().iterator().next(), infographicDefinition);
 		Assert.assertEquals(getParameter(ParameterName.CONCLUSION, values.get(infographicDefinition)).getAttributes().get(AttributeType.CONCLUSION.name()),
