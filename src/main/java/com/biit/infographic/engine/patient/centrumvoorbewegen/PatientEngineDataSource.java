@@ -1,29 +1,5 @@
 package com.biit.infographic.engine.patient.centrumvoorbewegen;
 
-import java.io.IOException;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.ParserConfigurationException;
-import javax.xml.xpath.XPath;
-import javax.xml.xpath.XPathConstants;
-import javax.xml.xpath.XPathExpression;
-import javax.xml.xpath.XPathExpressionException;
-import javax.xml.xpath.XPathFactory;
-
-import com.biit.usmo.persistence.dao.ExaminationFormRepository;
-import com.biit.usmo.persistence.dao.ExaminationResultRepository;
-import org.activiti.engine.impl.util.io.StringStreamSource;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.stereotype.Component;
-import org.w3c.dom.Document;
-import org.xml.sax.SAXException;
-
 import com.biit.bean.loader.HotBean;
 import com.biit.form.entity.TreeObject;
 import com.biit.infographic.engine.datasource.IEngineDataSource;
@@ -37,12 +13,27 @@ import com.biit.infographic.engine.types.IParameter;
 import com.biit.infographic.engine.types.InfographicDefinition;
 import com.biit.usmo.core.drools.IDroolsReader;
 import com.biit.usmo.logger.UsmoLogger;
-import com.biit.usmo.persistence.entity.Appointment;
-import com.biit.usmo.persistence.entity.AppointmentStatus;
-import com.biit.usmo.persistence.entity.ExaminationForm;
-import com.biit.usmo.persistence.entity.ExaminationResult;
-import com.biit.usmo.persistence.entity.ReportGoal;
+import com.biit.usmo.persistence.dao.IExaminationFormDao;
+import com.biit.usmo.persistence.dao.IExaminationResultDao;
+import com.biit.usmo.persistence.entity.*;
 import com.google.gson.GsonBuilder;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Component;
+import org.w3c.dom.Document;
+import org.xml.sax.SAXException;
+
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.xpath.*;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 
 @Component
 @HotBean(priority = 2)
@@ -53,15 +44,15 @@ public class PatientEngineDataSource implements IEngineDataSource {
 	private IDroolsReader droolsReader;
 
 	@Autowired
-	private ExaminationResultRepository examinationResultDao;
+	private IExaminationResultDao examinationResultDao;
 
 	@Autowired
-	private ExaminationFormRepository examinationFormDao;
+	private IExaminationFormDao examinationFormDao;
 
 	@Override
 	public Map<InfographicDefinition, Set<IParameter>> getValues(Map<InfographicDefinition, Set<IParameter>> parameters, IInfographicEngineContext context)
 			throws InvalidParameterException, ElementDoesNotExistsException {
-		if (!(context instanceof Appointment) || context == null) {
+		if (!(context instanceof Appointment)) {
 			throw new InvalidParameterException("Parameter '" + context + "' must be an USMO appointment.");
 		}
 
@@ -70,13 +61,13 @@ public class PatientEngineDataSource implements IEngineDataSource {
 			throw new InvalidAppointmentException("Appointment '" + appointment + "' has not started or it is cancelled.");
 		}
 
-		Map<InfographicDefinition, Set<IParameter>> filledParams = new HashMap<InfographicDefinition, Set<IParameter>>();
+		Map<InfographicDefinition, Set<IParameter>> filledParams = new HashMap<>();
 		for (InfographicDefinition infographicDefinition : parameters.keySet()) {
 			if (infographicDefinition.getExaminationFormName() != null) {
-				ExaminationForm examinationForm = examinationFormDao.findByOrganizationIdAndFileNameAndVersion(appointment.getOrganizationId(), infographicDefinition.getExaminationFormName(),
+				ExaminationForm examinationForm = examinationFormDao.get(appointment.getOrganizationId(), infographicDefinition.getExaminationFormName(),
 						infographicDefinition.getExaminationFormVersion());
 				if (examinationForm != null) {
-					ExaminationResult examinationResult = examinationResultDao.findByAppointmentAndExaminationForm(appointment, examinationForm);
+					ExaminationResult examinationResult = examinationResultDao.getExaminationResult(appointment, examinationForm);
 					if (examinationResult != null) {
 
 						filledParams.put(infographicDefinition, parameters.get(infographicDefinition));
@@ -88,10 +79,10 @@ public class PatientEngineDataSource implements IEngineDataSource {
 						setDroolsVariablesValues(examinationResult, appointment, parametersByType.get(ParameterType.DROOLS));
 
 						// Obtain goals.
-						setGoalsVariablesValues(examinationResult, appointment, infographicDefinition, parametersByType.get(ParameterType.GOAL));
+						setGoalsVariablesValues(examinationResult, appointment, parametersByType.get(ParameterType.GOAL));
 
 						// Obtain conclusion.
-						setUsmoTextsVariablesValues(examinationResult, appointment, parametersByType.get(ParameterType.TEXT));
+						setUsmoTextsVariablesValues(examinationResult, parametersByType.get(ParameterType.TEXT));
 
 					} else {
 						UsmoLogger.debug(getClass().toString(),
@@ -111,7 +102,7 @@ public class PatientEngineDataSource implements IEngineDataSource {
 		return filledParams;
 	}
 
-	private void setUsmoTextsVariablesValues(ExaminationResult examinationResult, Appointment appointment, Set<IParameter> parameters) {
+	private void setUsmoTextsVariablesValues(ExaminationResult examinationResult, Set<IParameter> parameters) {
 		if (parameters == null || parameters.isEmpty()) {
 			return;
 		}
@@ -122,20 +113,20 @@ public class PatientEngineDataSource implements IEngineDataSource {
 						String attributeValue = new GsonBuilder().create().toJson(examinationResult.getReportContent().getConclusion());
 						parameter.getAttributes().put(attribute, attributeValue);
 						UsmoLogger.debug(getClass().toString(),
-								String.format("Conclusion found for '" + parameter.getName() + "' is '" + examinationResult.getReportContent().getConclusion() + "'."));
+								"Conclusion found for '" + parameter.getName() + "' is '" + examinationResult.getReportContent().getConclusion() + "'.");
 					} else if (attribute.equalsIgnoreCase(AttributeType.FORMRESULT.name())) {
 						String attributeValue = ExaminationResultToInfographicsQuestionnaire.getQuestionsAnswers(examinationResult);
 						parameter.getAttributes().put(attribute, attributeValue);
 						UsmoLogger.debug(getClass().toString(),
-								String.format("Question answers found for '" + parameter.getName() + "'."));
+								"Question answers found for '" + parameter.getName() + "'.");
 					}
 				}
 			}
 		}
 	}
 
-	private void setGoalsVariablesValues(ExaminationResult examinationResult, Appointment appointment, InfographicDefinition infographicDefinition,
-			Set<IParameter> parameters) throws ElementDoesNotExistsException {
+	private void setGoalsVariablesValues(ExaminationResult examinationResult, Appointment appointment,
+										 Set<IParameter> parameters) throws ElementDoesNotExistsException {
 		if (parameters == null || parameters.isEmpty()) {
 			return;
 		}
@@ -143,32 +134,30 @@ public class PatientEngineDataSource implements IEngineDataSource {
 		setDroolsVariablesValues(examinationResult, appointment, parameters);
 
 		// Set user UI selections for desired values from database.
-		setGoalsDesiredValue(examinationResult, infographicDefinition, parameters);
+		setGoalsDesiredValue(examinationResult, parameters);
 	}
-	
+
 	/**
 	 * Desired value of a goal is defined by a doctor using the UI. Obtain them
 	 * from database.
-	 * 
+	 *
 	 * @param examinationResult
 	 *            examinationResult to search for.
-	 * @param infographicDefinition
-	 *            infographic definition to search.
 	 * @param parameters
 	 *            requested parameters
 	 */
-	private void setGoalsDesiredValue(ExaminationResult examinationResult, InfographicDefinition infographicDefinition, Set<IParameter> parameters) {
+	private void setGoalsDesiredValue(ExaminationResult examinationResult, Set<IParameter> parameters) {
 		if (examinationResult.getReportContent() != null) {
 			for (IParameter parameter : parameters) {
 				for (String attribute : parameter.getAttributes().keySet()) {
 					for (ReportGoal examinationGoal : examinationResult.getReportContent().getGoals()) {
-						if (parameter.getName().toLowerCase().equalsIgnoreCase(examinationGoal.getName().toLowerCase())
+						if (parameter.getName().equalsIgnoreCase(examinationGoal.getName())
 								&& examinationResult.getExaminationForm().getFileName().equalsIgnoreCase(examinationGoal.getFormName())) {
 							String value = String.format("%.1f", Double.parseDouble(examinationGoal.getDesiredValue()));
 							String attributeValue = new GsonBuilder().create().toJson(value);
 							parameter.getAttributes().put(attribute, attributeValue);
 							UsmoLogger.debug(getClass().toString(),
-									String.format("Desired value of goal '" + parameter.getName() + "' is '" + examinationGoal.getDesiredValue() + "'."));
+									"Desired value of goal '" + parameter.getName() + "' is '" + examinationGoal.getDesiredValue() + "'.");
 						}
 					}
 				}
@@ -179,15 +168,14 @@ public class PatientEngineDataSource implements IEngineDataSource {
 	/**
 	 * Search the form structure to find any variable value obtained when
 	 * executing the drools rules.
-	 * 
+	 *
 	 * @param examinationResult
 	 *            examinationResult to search for.
 	 * @param appointment
 	 *            appointment to get values from.
 	 * @param parameters
 	 *            requested parameters
-	 * @return
-	 * @throws ElementDoesNotExistsException
+	 * @throws ElementDoesNotExistsException if not found
 	 */
 	private void setDroolsVariablesValues(ExaminationResult examinationResult, Appointment appointment, Set<IParameter> parameters) throws ElementDoesNotExistsException {
 		if (examinationResult == null || examinationResult.getFormResult() == null || parameters == null || parameters.isEmpty()) {
@@ -207,7 +195,7 @@ public class PatientEngineDataSource implements IEngineDataSource {
 				DocumentBuilderFactory domFactory = DocumentBuilderFactory.newInstance();
 				domFactory.setNamespaceAware(true);
 				DocumentBuilder builder = domFactory.newDocumentBuilder();
-				Document document = builder.parse(new StringStreamSource(droolsAnswer).getInputStream());
+				Document document = builder.parse(new ByteArrayInputStream(droolsAnswer.getBytes(StandardCharsets.UTF_8)));
 				XPath xpath = XPathFactory.newInstance().newXPath();
 				for (TreeObject formElement : examinationResult.getFormResult().getAllChildrenInHierarchy()) {
 					for (IParameter parameter : parameters) {
@@ -246,19 +234,13 @@ public class PatientEngineDataSource implements IEngineDataSource {
 		Map<ParameterType, Set<IParameter>> parametersByType = new HashMap<>();
 		for (IParameter parameter : parameters) {
 			if (parameter.getType().equalsIgnoreCase(ParameterType.DROOLS.name())) {
-				if (parametersByType.get(ParameterType.DROOLS) == null) {
-					parametersByType.put(ParameterType.DROOLS, new HashSet<IParameter>());
-				}
+				parametersByType.computeIfAbsent(ParameterType.DROOLS, k -> new HashSet<>());
 				parametersByType.get(ParameterType.DROOLS).add(parameter);
 			} else if (parameter.getType().equalsIgnoreCase(ParameterType.GOAL.name())) {
-				if (parametersByType.get(ParameterType.GOAL) == null) {
-					parametersByType.put(ParameterType.GOAL, new HashSet<IParameter>());
-				}
+				parametersByType.computeIfAbsent(ParameterType.GOAL, k -> new HashSet<>());
 				parametersByType.get(ParameterType.GOAL).add(parameter);
 			} else if (parameter.getType().equalsIgnoreCase(ParameterType.TEXT.name())) {
-				if (parametersByType.get(ParameterType.TEXT) == null) {
-					parametersByType.put(ParameterType.TEXT, new HashSet<IParameter>());
-				}
+				parametersByType.computeIfAbsent(ParameterType.TEXT, k -> new HashSet<>());
 				parametersByType.get(ParameterType.TEXT).add(parameter);
 			} else {
 				throw new InvalidParameterException("Parameter '" + parameter + "' has type '" + parameter.getType() + "' and it is not implemented!");

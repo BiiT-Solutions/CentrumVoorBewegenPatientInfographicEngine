@@ -12,3 +12,6 @@ tmp
 *.zip
 styles.css
 /target/
+.idea
+*.iml
+*.log
